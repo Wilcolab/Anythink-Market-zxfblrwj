@@ -1,0 +1,13 @@
+function toSnakeCase(text) {
+  return text
+    .replace(/\s+/g, '_')        // Replace spaces with underscores
+    .replace(/[A-Z]/g, letter => `_${letter.toLowerCase()}`) // Handle camelCase or PascalCase
+    .replace(/__+/g, '_')        // Replace multiple underscores with single
+    .replace(/^_+|_+$/g, '')     // Trim underscores from start/end
+    .toLowerCase();              // Ensure all lowercase
+}
+
+// Example usage:
+console.log(toSnakeCase("Hello World"));        // hello_world
+console.log(toSnakeCase("convertToSnakeCase")); // convert_to_snake_case
+console.log(toSnakeCase("Already_snake_case")); // already_snake_case
